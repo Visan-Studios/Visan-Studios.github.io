@@ -4,12 +4,12 @@
 
 ## Aviato: Landings
 
-- What it is: a physics puzzle about landing planes. The player drags a plane back, lets go, and puts it down on the pad that has the same colour and mark. An aim line shows the arc before release. Dead centre is a "Perfect"; a level with every plane landed and enough Perfects is an "Ace".
+- What it is: a physics puzzle about landing planes, played like a slingshot. The player drags a plane back, lets go, and puts it down on the pad that has the same color and mark. An aim line shows the arc before release. Dead center is a "Perfect"; a level with every plane landed and enough Perfects is an "Ace".
 - Levels: 50 so far, and one new level every day in the Daily Shift.
 - In the way: wind, obstacles, rings to fly through, pads that close or fill up.
 - Hangar: upgrades, trails and liveries, bought with what the player earns by playing or by watching optional ads.
 - Platforms: Android phones and tablets, held upright. iOS is planned.
-- Status: coming soon to Google Play.
+- Status: an early version was on Google Play until May 2026; the current version is coming back there soon.
 - Price: free to play, with ads. No account is needed; progress is saved on the device and the studio keeps no copy.
 - Languages: English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.
 - Offline: the levels play without an internet connection; ads need one.

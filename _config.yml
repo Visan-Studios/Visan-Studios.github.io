@@ -1,0 +1,5 @@
+# Keep the agent notes and the readme out of the published site.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
