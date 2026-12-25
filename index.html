@@ -1,505 +1,189 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="description" content="Crafting Games For You">
-
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Visan Studios">
-    <meta name="description" content="Crafting Games For You">
-
-    <meta property="linkedin:card" content="assets/img/company/logo.png">
-    <meta property="linkedin:url" content="https://www.visanstudios.com/">
-    <meta property="linkedin:title" content="Viasn Studios">
-    <meta property="linkedin:description" content="Crafting Games For You">
-    <meta property="linkedin:image" content="assets/img/company/logo.png">
-
-    <!-- Bootstrap Min CSS -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <!-- Animate Min CSS -->
-    <link rel="stylesheet" href="assets/css/animate.min.css">
-    <!-- Owl Carousel Min CSS -->
-    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-    <!-- Fontawesome CSS -->
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
-    <!-- Odometer CSS -->
-    <link rel="stylesheet" href="assets/css/odometer.css">
-    <!-- Popup CSS -->
-    <link rel="stylesheet" href="assets/css/magnific-popup.min.css">
-    <!-- Slick CSS -->
-    <link rel="stylesheet" href="assets/css/slick.min.css">
-    <!-- Style CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Responsive CSS -->
-    <link rel="stylesheet" href="assets/css/responsive.css">
-
-    <title>Visan Studios - Crafting Games For You</title>
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Visan Studios" />
-    <link rel="manifest" href="/site.webmanifest" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviato: Landings, a night-flight landing puzzle | Visan Studios</title>
+<meta name="description" content="A calm physics puzzle for mobile: sling planes through the night sky and land each on its matching pad. Made by Visan Studios, a one-person studio in Ukraine.">
+<link rel="canonical" href="https://visan-studios.github.io/">
+<meta name="theme-color" content="#050517">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Visan Studios">
+<meta property="og:title" content="Aviato: Landings, a night-flight landing puzzle">
+<meta property="og:description" content="Sling planes through the night sky and land each one on the pad that matches it. Coming soon to Google Play.">
+<meta property="og:url" content="https://visan-studios.github.io/">
+<meta property="og:image" content="https://visan-studios.github.io/assets/site/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title Aviato: Landings beside three neon landing pads: a square, a circle and a triangle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/site/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/site/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site/tokens.css">
+<link rel="stylesheet" href="assets/site/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://visan-studios.github.io/#website",
+      "name": "Visan Studios",
+      "url": "https://visan-studios.github.io/",
+      "publisher": { "@id": "https://visan-studios.github.io/#studio" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://visan-studios.github.io/#studio",
+      "name": "Visan Studios",
+      "url": "https://visan-studios.github.io/",
+      "logo": "https://visan-studios.github.io/assets/img/web-app-manifest-512x512.png",
+      "email": "sashavis2014+contact@gmail.com",
+      "foundingDate": "2024",
+      "address": { "@type": "PostalAddress", "addressCountry": "UA" },
+      "description": "A one-person game studio in Ukraine. Its first game is Aviato: Landings."
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://visan-studios.github.io/#aviato-landings",
+      "name": "Aviato: Landings",
+      "url": "https://visan-studios.github.io/",
+      "description": "A portrait mobile physics puzzle. The player slings planes through a night sky and lands each one on the landing pad that matches its mark and colour, earning stars for clean landings.",
+      "genre": ["Puzzle", "Physics puzzle", "Arcade"],
+      "gamePlatform": ["Android"],
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "playMode": "SinglePlayer",
+      "inLanguage": ["en", "uk", "es", "de", "fr", "it", "pl", "ru"],
+      "image": "https://visan-studios.github.io/assets/site/img/level.webp",
+      "author": { "@id": "https://visan-studios.github.io/#studio" },
+      "publisher": { "@id": "https://visan-studios.github.io/#studio" }
+    }
+  ]
+}
+</script>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body data-spy="scroll" data-offset="120">
+<header class="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="Visan Studios, home"><svg viewBox="0 0 30 27" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12.4 3.5a3 3 0 0 1 5.2 0l10 17.5a3 3 0 0 1-2.6 4.5H5a3 3 0 0 1-2.6-4.5z"/></svg><span>Visan Studios</span></a>
+    <ul>
+      <li><a href="#game">Game</a></li>
+      <li class="wide"><a href="#studio">Studio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <!-- Start Preloader Area -->
-    <div class="preloader">
-        <div class="preloader">
-            <span></span>
-            <span></span>
-        </div>
+  <div class="hero wrap">
+    <div>
+      <h1><span>Aviato:</span> <span class="lit">Landings</span></h1>
+      <p class="tagline">Every plane needs a&nbsp;place&nbsp;to&nbsp;land.</p>
+      <p class="lead">Night falls and the pads light up. Pull back, pick your arc, let go. A calm little physics puzzle about putting the right plane on the right pad.</p>
+      <div class="cta">
+        <a class="btn" href="#game">See how it plays <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></a>
+        <!-- When the store listing is live, replace this status with a link to it. -->
+        <p class="status">Coming soon to Google Play</p>
+      </div>
     </div>
-    <!-- End Preloader Area -->
 
-    <!-- Start Navbar Area -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-dark">
-        <div class="container-fluid">
-            <div class="logo">
-                <a href="index.html">
-                    <h3><img alt="company-logo" src="assets/img/company/logo.png" width="80"/></h3>
-                </a>
-            </div>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link">
-                            Home
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#games" class="nav-link">
-                            Games
-                        </a>
-                    </li>
-<!--                    <li class="nav-item">-->
-<!--                        <a href="#team" class="nav-link">-->
-<!--                            Team-->
-<!--                        </a>-->
-<!--                    </li>-->
-                    <li class="nav-item">
-                        <a href="#values" class="nav-link">
-                            Values
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#contact" class="nav-link">
-                            Contact
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <!-- End Navbar Area -->
-
-    <!-- Start Main Banner Area -->
-    <div id="home" class="main-banner">
-        <div class="d-table">
-            <div class="d-table-cell">
-                <div class="container-fluid">
-                    <div class="row align-items-center">
-                        <div class="col-lg-6">
-                            <div class="banner-content">
-                                <h1>Crafting Games For You</h1>
-                                <p>Come and try our games! :)</p>
-
-                                <div class="banner-holder">
-                                    <a href="https://play.google.com/store/apps/mynewlinkhere">
-                                        <img src="assets/img/store/1.png" alt="image">
-                                    </a>
-                                    <a href="https://apps.apple.com/us/developer/mynewlinkhere">
-                                        <img src="assets/img/store/2.png" alt="image">
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="banner-image">
-                                <img src="assets/img/mobile.png" alt="image">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="default-shape">
-            <div class="shape-1">
-                <img src="assets/img/shape/1.png" alt="image">
-            </div>
-
-            <div class="shape-2 rotateme">
-                <img src="assets/img/shape/2.png" alt="image">
-            </div>
-
-            <div class="shape-3">
-                <img src="assets/img/shape/3.svg" alt="image">
-            </div>
-
-            <div class="shape-4">
-                <img src="assets/img/shape/4.svg" alt="image">
-            </div>
-
-            <div class="shape-5">
-                <img src="assets/img/shape/5.png" alt="image">
-            </div>
-        </div>
+    <div class="stage">
+      <svg viewBox="0 0 520 600" aria-hidden="true">
+        <g class="pad c-circle" transform="translate(112 130) scale(1)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g>
+        <g class="pad c-triangle" transform="translate(120 400) scale(0.95)"><g class="rim"><path d="M0-88 80 50H-80z"/></g><g class="halo" filter="url(#glow)"><path d="M0-88 80 50H-80z"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 50)"><circle class="badge-bg" r="10"/><path d="M0-5.5 5.5 4h-11z"/></g></g>
+        <path class="aim c-circle" d="M40 590C-20 470-30 250 112 130"/>
+        <path class="aim c-triangle" d="M168 590C190 520 152 450 120 400"/>
+        <circle class="ping c-circle" cx="112" cy="130" r="80"/>
+        <circle class="ping ping-2 c-triangle" cx="120" cy="400" r="60"/>
+        <g class="c-circle fly-1"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright fly-1"><circle class="badge-bg" r="8"/><circle r="4.5"/></g>
+        <g class="c-triangle fly-2"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright fly-2"><circle class="badge-bg" r="8"/><path d="M0-5.5 5.5 4h-11z"/></g>
+      </svg>
+      <div class="phone"><img src="assets/site/img/level.webp" width="600" height="1067" alt="A level of Aviato: Landings. Three neon landing pads, a circle, a square and a triangle, hang above a night city while planes wait on the runway." fetchpriority="high"></div>
     </div>
-    <!-- End Main Banner Area -->
+  </div>
+  <svg class="runway" viewBox="0 -40 1000 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="haze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop class="haze-far"/><stop class="haze-near" offset="1"/></linearGradient><path class="city" d="M-20 0V-16h25V-20h25V-10h21V-8h6v-6h.6V-8h6.4V-13h6v-3h13v3h6V-13h13V-13h17V-5h10v-9h.6V-5h10.4V-20h33V-16h6v-3h13v3h6V-16h8v-3h17v3h8V-5h5v-3h11v3h5V-13h6v-9h.6V-13h6.4V-20h13V-13h13V-5h13V-13h21V-5h33V-20h4v-3h9v3h4V-10h17V-16h17V-10h25V-5h33V-16h21V-20h33V-10h33V-10h13V-8h13V-16h17V-8h13V-20h8v-3h17v3h8V-10h12v-9h.6V-10h12.4V-5h6v-6h.6V-5h6.4V-20h6v-9h.6V-20h6.4V-5h25V-16h25V-5h4v-3h9v3h4V-8h17V-16h25V-5h6v-9h.6V-5h6.4V-8h8v-6h.6V-8h8.4V-16h6v-9h.6V-16h6.4V-5h21V-8h6v-9h.6V-8h6.4V-16h4v-3h9v3h4V-16h33V-10h17V-20h12v-6h.6V-20h12.4V-16h13V-16h25V-13h17V0z"/><path class="windows" d="M-13-4h1.4M-9-8h1.4M-5-4h1.4M8-16h1.4M12-4h1.4M16-12h1.4M16-16h1.4M20-4h1.4M20-8h1.4M20-12h1.4M24-16h1.4M33-8h1.4M37-8h1.4M41-4h1.4M41-8h1.4M45-4h1.4M45-8h1.4M71-4h1.4M71-8h1.4M79-8h1.4M83-4h1.4M83-8h1.4M92-4h1.4M96-8h1.4M105-4h1.4M109-4h1.4M109-8h1.4M143-4h1.4M143-8h1.4M143-16h1.4M147-16h1.4M151-4h1.4M151-12h1.4M155-8h1.4M159-4h1.4M163-4h1.4M163-16h1.4M176-4h1.4M176-8h1.4M180-4h1.4M192-4h1.4M201-4h1.4M205-4h1.4M205-12h1.4M209-4h1.4M209-8h1.4M213-8h1.4M213-12h1.4M259-4h1.4M268-4h1.4M268-16h1.4M272-8h1.4M315-8h1.4M319-8h1.4M365-8h1.4M378-4h1.4M386-4h1.4M386-8h1.4M395-4h1.4M395-8h1.4M399-8h1.4M399-12h1.4M403-12h1.4M428-8h1.4M474-8h1.4M478-4h1.4M482-8h1.4M482-12h1.4M491-8h1.4M491-12h1.4M495-4h1.4M499-4h1.4M499-8h1.4M503-16h1.4M507-12h1.4M511-16h1.4M515-8h1.4M524-8h1.4M536-4h1.4M557-4h1.4M561-8h1.4M570-4h1.4M583-8h1.4M583-12h1.4M613-12h1.4M621-4h1.4M621-12h1.4M625-8h1.4M625-12h1.4M629-8h1.4M633-8h1.4M633-12h1.4M633-16h1.4M646-4h1.4M658-4h1.4M662-8h1.4M684-4h1.4M726-4h1.4M726-8h1.4M730-8h1.4M734-12h1.4M738-12h1.4M764-4h1.4M768-4h1.4M781-4h1.4M785-4h1.4M785-8h1.4M789-12h1.4M797-8h1.4M797-12h1.4M819-4h1.4M823-4h1.4M827-4h1.4M836-4h1.4M836-8h1.4M840-12h1.4M883-8h1.4M900-8h1.4M916-12h1.4M920-12h1.4M950-12h1.4M954-8h1.4M954-16h1.4M958-4h1.4M958-12h1.4M958-16h1.4M975-8h1.4M979-4h1.4M979-12h1.4M988-4h1.4M996-4h1.4M1000-4h1.4M1000-12h1.4M1004-4h1.4M1004-8h1.4M1004-12h1.4M1017-8h1.4"/><path class="lanes" d="M500 0 500 100M500 0 560 100M500 0 440 100M500 0 620 100M500 0 380 100M500 0 680 100M500 0 320 100M500 0 740 100M500 0 260 100M500 0 800 100M500 0 200 100M500 0 860 100M500 0 140 100M500 0 920 100M500 0 80 100M500 0 980 100M500 0 20 100M500 0 1040 100M500 0 -40 100M500 0 1100 100M500 0 -100 100M500 0 1160 100M500 0 -160 100M500 0 1220 100M500 0 -220 100M500 0 1280 100M500 0 -280 100M500 0 1340 100M500 0 -340 100M500 0 1400 100M500 0 -400 100M500 0 1460 100M500 0 -460 100M500 0 1520 100M500 0 -520 100M500 0 1580 100M500 0 -580 100M500 0 1640 100M500 0 -640 100M500 0 1700 100M500 0 -700 100M500 0 1760 100M500 0 -760 100M500 0 1820 100M500 0 -820 100M500 0 1880 100M500 0 -880 100M500 0 1940 100M500 0 -940 100M500 0 2000 100M500 0 -1000 100M500 0 2060 100M500 0 -1060 100M500 0 2120 100M500 0 -1120 100M500 0 2180 100M500 0 -1180 100M500 0 2240 100M500 0 -1240 100M500 0 2300 100M500 0 -1300 100M500 0 2360 100M500 0 -1360 100M500 0 2420 100M500 0 -1420 100M500 0 2480 100M500 0 -1480 100M500 0 2540 100M500 0 -1540 100M500 0 2780 100M500 0 -1780 100M500 0 3020 100M500 0 -2020 100M500 0 3260 100M500 0 -2260 100M500 0 3500 100M500 0 -2500 100M500 0 3740 100M500 0 -2740 100M500 0 3980 100M500 0 -2980 100M500 0 4220 100M500 0 -3220 100M500 0 4460 100M500 0 -3460 100M500 0 4700 100M500 0 -3700 100M500 0 4940 100M500 0 -3940 100M500 0 5180 100M500 0 -4180 100M500 0 5420 100M500 0 -4420 100M500 0 5660 100M500 0 -4660 100M500 0 5900 100M500 0 -4900 100M500 0 6140 100M500 0 -5140 100M500 0 6380 100M500 0 -5380 100M500 0 6620 100M500 0 -5620 100M500 0 6860 100M500 0 -5860 100M500 0 7100 100M500 0 -6100 100M500 0 7340 100M500 0 -6340 100M500 0 7580 100M500 0 -6580 100M500 0 7820 100M500 0 -6820 100"/><path class="lines" d="M-1600 100.00H2600M-1600 72.00H2600M-1600 51.84H2600M-1600 37.32H2600M-1600 26.87H2600M-1600 19.35H2600M-1600 13.93H2600M-1600 10.03H2600M-1600 7.22H2600M-1600 5.20H2600M-1600 3.74H2600M-1600 2.70H2600"/></svg>
+</header>
 
-    <!-- Start Games Area -->
-    <section id="games" class="games-area title-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Games</h2>
-                <p>We are focused on building casual mobile games with mass-market appeal.</p>
-                <div class="bar"></div>
-            </div>
-            
-            <div class="screenshot-slider owl-carousel owl-theme">
-                <a href="https://play.google.com/store/apps/details?id=com.visanstudios.FrontlineHeroes">
-                <div id="frontline_heroes" class="screenshot-item">
-                    <div class="card gamePreview">
-                        <div class="card-body">
-                            <h4 class="card-title">Frontline Heroes</h4>
-                        </div>
-                        <img src="assets/img/store/frontline.png" class="card-img-top" alt="...">
-                        <p class="card-text">
-                            20M+ Downloads
-                        </p>
-                    </div>
-                </div>
-            </a>
-                <div id="agent_hunt" class="screenshot-item">
-                    <a href="https://play.google.com/store/apps/details?id=com.visanstudios.agenthunt">
-                    <div class="card gamePreview">
-                        <div class="card-body">
-                            <h4 class="card-title">Agent Hunt</h4>
-                        </div>
-                        <img src="assets/img/store/agent.webp" class="card-img-top" alt="...">
-                        <p class="card-text">70M+ Downloads</p>
-                    </div>
-                </a>
-                </div>
-                <div id="sea_lords" class="screenshot-item">
-                    <a href="https://play.google.com/store/apps/details?id=com.visanstudios.sealords&hl=en">
-                    <div class="card gamePreview">
-                        <div class="card-body">
-                            <h4 class="card-title">Sea Lords</h4>
-                        </div>
-                        <img src="assets/img/store/sealords.webp" class="card-img-top" alt="...">
-                        <p class="card-text">4M+ Downloads</p>
-                    </div>
-                </a>
-                </div>
-                
-            </div>
-        </div>
-    </section>
-    <!-- End Games Area -->
-
-    <!-- Start Values Area -->
-    <section id="values" class="values-area pt-100 pb-100">
-        <div class="container">
-            <div class="section-title">
-                <h2>Values</h2>
-                <p>These are the key values for us.</p>
-                <div class="bar"></div>
-            </div>
-            <div class="row align-items-center">
-                <div class="col-lg-4 col-md-4">
-                    <div class="single-fun-fact">
-                        <div class="icon">
-                            <i class="fas fa-people-carry"></i>
-                        </div>
-                        <h3>
-                            Humble
-                        </h3>
-                        <p>Prioritizes the team's success over individual recognition.</p>
-                    </div>
-                </div>
-
-
-                <div class="col-lg-4 col-md-4">
-                    <div class="single-fun-fact">
-                        <div class="icon">
-                            <i class="fas fa-cookie-bite"></i>
-                        </div>
-                        <h3>
-                            Hungry
-                        </h3>
-                        <p>Driven to work hard and continuously seek growth.</p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-4">
-                    <div class="single-fun-fact">
-                        <div class="icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h3>
-                            Smart
-                        </h3>
-                        <p>Understands how to interact effectively with others</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- End Values Area -->
-
-    <!-- Start Contact Area -->
-    <section id="contact" class="contact-area ptb-100">
-        <div class="container">
-            <div class="section-title">
-                <h2>Contact Us</h2>
-                <div class="bar"></div>
-                <p>If you want to know more about us, please feel free to get in touch.</p>
-            </div>
-
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="contact-form">
-                        <form action="https://formspree.io/mdkoppvj" method="POST" id="formid">
-                            <div class="row">
-                                <div class="col-lg-6 col-md-6">
-                                    <div class="form-group">
-                                        <input type="text" name="name" id="name" class="form-control" required
-                                            data-error="Please enter your name" placeholder="Your Name">
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-6 col-md-6">
-                                    <div class="form-group">
-                                        <input type="email" name="email" id="email" class="form-control" required
-                                            data-error="Please enter your email" placeholder="Your Email">
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="form-group">
-                                        <input type="text" name="msg_subject" id="msg_subject" class="form-control"
-                                            required data-error="Please enter your subject" placeholder="Your Subject">
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="form-group">
-                                        <textarea name="message" class="form-control" id="message" cols="30" rows="6"
-                                            required data-error="Write your message"
-                                            placeholder="Your Message"></textarea>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="send-btn">
-                                        <button type="submit" class="default-btn">
-                                            Send Message
-                                            <span></span>
-                                        </button>
-                                        <div id="msgSubmit" class="h3 text-center hidden"></div>
-                                        <div class="clearfix"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="contact-info">
-                        <div class="contact-info-content">
-                            <h3>Contact with us by Email Address</h3>
-                            <h2>
-                                <a href="mailto:sashavis2014@gmail.com">sashavis2014@gmail.com</a>
-                            </h2>
-
-<!--                            <ul class="social">-->
-<!--                                <li>-->
-<!--                                    <a href="https://discord.gg/EWBU6fSUYP" target="_blank">-->
-<!--                                        <i class="fab fa-discord"></i>-->
-<!--                                    </a>-->
-<!--                                </li>-->
-<!--                                <li>-->
-<!--                                    <a href="https://www.linkedin.com/company/visanstudios" target="_blank">-->
-<!--                                        <i class="fab fa-linkedin-in"></i>-->
-<!--                                    </a>-->
-<!--                                </li>-->
-<!--                            </ul>-->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="default-shape">
-            <div class="shape-1">
-                <img src="assets/img/shape/1.png" alt="image">
-            </div>
-
-            <div class="shape-2 rotateme">
-                <img src="assets/img/shape/2.png" alt="image">
-            </div>
-
-            <div class="shape-3">
-                <img src="assets/img/shape/3.svg" alt="image">
-            </div>
-
-            <div class="shape-4">
-                <img src="assets/img/shape/4.svg" alt="image">
-            </div>
-
-            <div class="shape-5">
-                <img src="assets/img/shape/5.png" alt="image">
-            </div>
-        </div>
-    </section>
-    <!-- End Contact Area -->
-
-    <!-- Start Footer Area -->
-    <section class="footer-area pt-100 pb-70">
-        <div class="container">
-<!--            <div class="row">-->
-<!--                <div class="col-lg-3 col-sm-6">-->
-<!--                    <div class="single-footer-widget">-->
-<!--                        <a href="#" class="logo">-->
-<!--                            <h2>Visan Stuios</h2>-->
-<!--                        </a>-->
-<!--                        <p>-->
-<!--                            Ukraine-->
-<!--                        </p>-->
-<!--                        <ul class="social-list">-->
-<!--                            <li>-->
-<!--                                <a href="https://discord.gg/EWBU6fSUYP" target="_blank">-->
-<!--                                    <i class="fab fa-discord"></i>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                            <li>-->
-<!--                                <a href="https://www.linkedin.com/company/visanstudios" target="_blank">-->
-<!--                                    <i class="fab fa-linkedin-in"></i>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                        </ul>-->
-<!--                    </div>-->
-<!--                </div>-->
-                <div class="col-lg-3 col-sm-6">
-                    <div class="single-footer-widget">
-                        <h3></h3>
-                        <ul class="list">
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-sm-6">
-                    <div class="single-footer-widget pl-5">
-                        <h3>Company</h3>
-                        <ul class="list">
-                            <li>
-                                <a href="privacy_policy.html">
-                                    Privacy Policy
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-
-
-                <div class="col-lg-3 col-sm-6">
-                    <div class="single-footer-widget">
-                        <h3>Stores</h3>
-
-                        <ul class="footer-holder">
-                            <li>
-                                <a href="https://play.google.com/store/apps/mynewlinkhere">
-                                    <img src="assets/img/store/1.png" alt="image">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://apps.apple.com/us/developer/mynewlinkhere">
-                                    <img src="assets/img/store/2.png" alt="image">
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-    </section>
-    <!-- End Footer Area -->
-
-    <!-- Start Copy Right Area -->
-    <div class="copy-right">
-        <div class="container">
-            <div class="copy-right-content">
-                <p>
-                    Copyright © 2024 Visan Studios. All Rights Reserved by
-                    <a href="https://www.visanstudios.com/" target="_blank">
-                        Visan Studios
-                    </a>
-                </p>
-            </div>
-        </div>
+<main id="main">
+  <section id="game">
+    <div class="wrap">
+      <p class="num c-circle" aria-hidden="true">01 ●</p>
+      <div class="sec-head">
+        <h2>Pull, match, land</h2>
+        <p>You play with one thumb, one plane at a time.</p>
+      </div>
+      <ol class="strip">
+        <li class="scene">
+          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="ghost"><g class="c-circle" transform="translate(118 142) rotate(-39)"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g></g><path class="pull-line" d="M66 184 118 142"/><g class="chevrons c-circle"><path style="--i:1" transform="translate(164.4 110.3) rotate(-30)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(193.1 95.8) rotate(-24)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(223.2 84.1) rotate(-18)" d="M-4-6 3 0-4 6"/><path style="--i:4" transform="translate(253.6 75.5) rotate(-13)" d="M-4-6 3 0-4 6"/><path style="--i:5" transform="translate(285.4 69.3) rotate(-9)" d="M-4-6 3 0-4 6"/><path style="--i:6" transform="translate(316.9 65.7) rotate(-5)" d="M-4-6 3 0-4 6"/><path style="--i:7" transform="translate(349.2 64.1) rotate(-1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle s-pull"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-pull"><circle class="badge-bg" r="8"/><circle r="4.5"/></g><circle class="thumb" cx="40" cy="205" r="13"/></svg>
+          <h3>Pull back</h3>
+          <p>Drag to aim. The line shows where the plane will fly, but wind can push it off course.</p>
+        </li>
+        <li class="scene">
+          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="pad c-triangle off" transform="translate(92 178) scale(0.62)"><g class="rim"><path d="M0-88 80 50H-80z"/></g><g class="halo" filter="url(#glow)"><path d="M0-88 80 50H-80z"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 50)"><circle class="badge-bg" r="10"/><path d="M0-5.5 5.5 4h-11z"/></g></g><g class="solo"><g class="pad c-circle" transform="translate(182 175.4) scale(0.42)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g></g><g class="pad c-square off" transform="translate(272 164.4) scale(0.72)"><g class="rim"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="halo" filter="url(#glow)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 62)"><circle class="badge-bg" r="10"/><path d="M-4-4h8v8h-8z"/></g></g><g class="chevrons c-circle"><path style="--i:1" transform="translate(20.7 63.9) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(53.1 63.3) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(84.6 62.5) rotate(-2)" d="M-4-6 3 0-4 6"/><path style="--i:4" transform="translate(117.0 61.7) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:5" transform="translate(244.8 64.1) rotate(5)" d="M-4-6 3 0-4 6"/><path style="--i:6" transform="translate(276.3 67.3) rotate(7)" d="M-4-6 3 0-4 6"/><path style="--i:7" transform="translate(308.7 72.2) rotate(10)" d="M-4-6 3 0-4 6"/><path style="--i:8" transform="translate(339.3 78.6) rotate(13)" d="M-4-6 3 0-4 6"/></g><g class="c-circle s-cross"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-cross"><circle class="badge-bg" r="8"/><circle r="4.5"/></g></svg>
+          <h3>Match the pad</h3>
+          <p>Every plane carries a mark and a colour. Find the pad with the same ones.</p>
+        </li>
+        <li class="scene">
+          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="pad c-circle" transform="translate(190 122) scale(1)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g><g class="chevrons c-circle"><path style="--i:1" transform="translate(10.7 87.0) rotate(16)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(41.2 95.8) rotate(16)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(72.2 104.0) rotate(14)" d="M-4-6 3 0-4 6"/></g><circle class="ping c-circle" cx="190" cy="122" r="80"/><g class="c-circle s-land"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-land"><circle class="badge-bg" r="8"/><circle r="4.5"/></g><text class="perfect" x="190" y="175">PERFECT</text></svg>
+          <h3>Land it clean</h3>
+          <p>Dead centre is a Perfect. Clear a level without a miss and you take the Ace.</p>
+        </li>
+      </ol>
     </div>
-    <!-- End Copy Right Area -->
+  </section>
 
-    <!-- Start Go Top Section -->
-    <div class="go-top">
-        <i class="fa fa-chevron-up"></i>
-        <i class="fa fa-chevron-up"></i>
+  <section class="inside">
+    <div class="wrap">
+      <p class="num c-triangle" aria-hidden="true">02 ▲</p>
+      <div class="two">
+        <div>
+          <div class="sec-head">
+            <h2>What's in the game</h2>
+            <p>Free to play, with ads. No account: your progress stays on your phone.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Sky</dt><dd>Wind, obstacles, rings to fly through and pads that close or fill up.</dd></div>
+            <div><dt>Hangar</dt><dd>Gliders, heavies, twins and more, plus trails and liveries to earn.</dd></div>
+            <div><dt>Daily Shift</dt><dd>One new level a day, plus missions.</dd></div>
+            <div><dt>Languages</dt><dd>English, Ukrainian, Spanish, German, French, Italian, Polish and Russian.</dd></div>
+            <div><dt>Plays on</dt><dd>Android phones and tablets, held upright. iOS is planned.</dd></div>
+          </dl>
+        </div>
+        <div class="shots" tabindex="0" role="group" aria-label="Screenshots of the game">
+          <figure><div class="phone"><img src="assets/site/img/perfect.webp" width="600" height="1067" loading="lazy" alt="A plane lands dead centre on a green pad and the word Perfect appears over it."></div><figcaption>A Perfect, under the moon</figcaption></figure>
+          <figure><div class="phone"><img src="assets/site/img/hangar.webp" width="600" height="1067" loading="lazy" alt="The Hangar screen, listing upgrades, trails and liveries."></div><figcaption>The Hangar</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <!-- End Go Top Section -->
+  </section>
 
-    <!-- jQuery Min JS -->
-    <script src="assets/js/jquery-3.5.1.min.js"></script>
-    <script src="https://code.jquery.com/jquery-migrate-1.4.1.min.js"></script>
+  <section class="studio" id="studio">
+    <div class="wrap">
+      <p class="num c-square" aria-hidden="true">03 ■</p>
+      <div class="two">
+        <div>
+          <h2>One developer, in Ukraine</h2>
+          <p>Visan Studios is a one-person studio making small games that are easy to pick up and worth getting good at. Aviato: Landings is the first.</p>
+        </div>
+        <div id="contact">
+          <h3>Contact</h3>
+          <p>Questions, bugs, press, a hello:</p>
+          <a class="mail" href="mailto:sashavis2014+contact@gmail.com">sashavis2014+contact@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Popper Min JS -->
-    <script src="assets/js/popper.min.js"></script>
-    <!-- Bootstrap Min JS -->
-    <script src="assets/js/bootstrap.min.js"></script>
-    <!-- Owl Carousel Min JS -->
-    <script src="assets/js/owl.carousel.min.js"></script>
-    <!-- Appear JS -->
-    <script src="assets/js/jquery.appear.js"></script>
-    <!-- Odometer JS -->
-    <script src="assets/js/odometer.min.js"></script>
-    <!-- Slick JS -->
-    <script src="assets/js/slick.min.js"></script>
-    <!-- Particles JS -->
-    <script src="assets/js/particles.min.js"></script>
-    <!-- Ripples JS -->
-    <script src="assets/js/jquery.ripples-min.js"></script>
-    <!-- Popup JS -->
-    <script src="assets/js/jquery.magnific-popup.min.js"></script>
-    <!-- WOW Min JS -->
-    <script src="assets/js/wow.min.js"></script>
-    <!-- AjaxChimp Min JS -->
-    <script src="assets/js/jquery.ajaxchimp.min.js"></script>
-    <!-- Form Validator Min JS -->
-    <script src="assets/js/form-validator.min.js"></script>
-    <!-- Contact Form Min JS -->
-    <script src="assets/js/contact-form-script.js"></script>
-    <!-- Main JS -->
-    <script src="assets/js/main.js"></script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Visan Studios</span>
+    <a href="privacy_policy.html">Privacy policy</a>
+  </div>
+</footer>
+<script src="assets/site/site.js" defer></script>
 </body>
-
 </html>

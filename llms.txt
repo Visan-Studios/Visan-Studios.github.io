@@ -1,0 +1,23 @@
+# Visan Studios
+
+> Visan Studios is a one-person game studio in Ukraine, founded in 2024. Its first game is Aviato: Landings, a mobile physics puzzle about landing planes at night.
+
+## Aviato: Landings
+
+- What it is: a portrait mobile physics puzzle. The player pulls back to sling a plane, picks an arc and lands it on the landing pad that matches the plane's mark and colour. Clean landings earn stars; a landing dead centre is a "Perfect", and a level cleared without a miss earns an "Ace".
+- Feel: calm and precise, played with one thumb in short sessions, set in a neon night sky.
+- What is in it: wind, obstacles, rings to fly through, pads that close or fill up; a Hangar with several plane classes, trails and liveries; a Daily Shift level and missions.
+- Platforms: Android first. iOS is planned.
+- Status: coming soon to Google Play.
+- Price: free to play, with ads. No account is needed; progress is saved on the device.
+- Languages: English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.
+- Developer and publisher: Visan Studios.
+
+## Links
+
+- [Home page](https://visan-studios.github.io/): the game, the studio and contact
+- [Privacy policy](https://visan-studios.github.io/privacy_policy.html): what data the game collects and why
+
+## Contact
+
+sashavis2014+contact@gmail.com
