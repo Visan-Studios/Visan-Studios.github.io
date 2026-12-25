@@ -10,7 +10,7 @@
 - Hangar: upgrades, trails and liveries, bought with what the player earns by playing.
 - Platforms: Android phones and tablets, held upright. iOS is planned.
 - Status: coming soon to Google Play.
-- Price: free to play, with ads. No account is needed; progress is saved on the device.
+- Price: free to play, with ads. No account is needed; progress is saved on the device and the studio keeps no copy.
 - Languages: English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.
 - Developer and publisher: Visan Studios.
 
