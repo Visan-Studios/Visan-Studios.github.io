@@ -3,7 +3,7 @@
 @font-face { font-family: "Noto Sans"; src: url("fonts/notosans.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-5); }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-5); }
 body { margin: 0; background: var(--color-surface-page); color: var(--color-text-secondary); font: var(--font-weight-regular) var(--font-size-body)/var(--line-body) var(--font-family-text); }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
