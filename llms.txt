@@ -12,6 +12,8 @@
 - Status: coming soon to Google Play.
 - Price: free to play, with ads. No account is needed; progress is saved on the device and the studio keeps no copy.
 - Languages: English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.
+- Offline: the levels play without an internet connection; ads need one.
+- Purchases: nothing is sold for real money.
 - Developer and publisher: Visan Studios.
 
 ## Links

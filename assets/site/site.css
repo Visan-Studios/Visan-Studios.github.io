@@ -155,6 +155,12 @@ section { padding-block: var(--space-8); }
 .facts > div { display: grid; padding-block: var(--space-4); border-top: var(--stroke-hair) solid var(--color-border-strong); }
 .facts dt { font: var(--font-weight-strong) var(--font-size-label)/var(--line-body) var(--font-family-display); color: var(--color-scene-lit-low); }
 .facts dd { color: var(--color-text-primary); text-wrap: balance; }
+.questions h2 { margin-bottom: var(--space-6); }
+.qa { max-width: var(--size-read); }
+.qa > div { padding-block: var(--space-4); border-top: var(--stroke-hair) solid var(--color-border-strong); }
+.qa dt { font: var(--font-weight-strong) var(--font-size-h3)/var(--line-snug) var(--font-family-display); color: var(--color-text-primary); margin-bottom: var(--space-2); text-wrap: balance; }
+.qa dd { color: var(--color-text-secondary); }
+.qa a { color: var(--color-action-fill); text-underline-offset: var(--space-1); overflow-wrap: anywhere; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
 .shots img { width: 100%; border-radius: var(--radius-shot); outline: var(--stroke-hair) solid var(--color-border-strong); }
 .shots figure + figure { margin-top: var(--space-7); }
