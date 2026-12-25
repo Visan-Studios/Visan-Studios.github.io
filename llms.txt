@@ -18,6 +18,7 @@
 
 - [Home page](https://visan-studios.github.io/): the game, the studio and contact
 - [Privacy policy](https://visan-studios.github.io/privacy_policy.html): what data the game collects and why
+- [Terms of service](https://visan-studios.github.io/terms.html): the terms for playing the game (Ukrainian: https://visan-studios.github.io/uk/terms.html)
 
 ## Contact
 

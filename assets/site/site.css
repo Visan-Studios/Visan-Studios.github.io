@@ -169,6 +169,7 @@ figcaption { font-size: var(--font-size-small); color: var(--color-text-faint); 
 
 footer { background: var(--color-scene-wall); padding-block: var(--space-4); font-size: var(--font-size-label); color: var(--color-text-secondary); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; align-items: center; }
+footer .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
 footer a { display: inline-flex; align-items: center; min-width: var(--size-target); min-height: var(--size-target); justify-content: end; font-family: var(--font-family-display); font-weight: var(--font-weight-strong); color: var(--color-text-primary); text-underline-offset: var(--space-1); }
 
 /* ---------- long-form pages (privacy policy) ---------- */

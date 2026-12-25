@@ -15,8 +15,10 @@ These are registered with Google Play and AdMob. Keep the paths, keep them retur
 
 - `/privacy_policy.html` — restyling is fine; its wording changes only when the owner asks.
 - `/app-ads.txt` and `/ads.txt` — AdMob publisher verification. Do not edit, reformat or add a trailing anything.
+- `/terms.html` — terms of service, for the Play listing and the game's Settings. `/uk/terms.html` is its Ukrainian version; change both together, and only on the owner's word.
+- `/google57920af4744ee694.html` — Google Search Console ownership check. Never remove it.
 
-After any change, confirm all three still load (see Checking a change).
+After any change, confirm they all still load (see Checking a change).
 
 ## Git
 
@@ -39,5 +41,5 @@ After any change, confirm all three still load (see Checking a change).
 
 1. Preview locally: the `site` configuration in `.claude/launch.json` (`python3 -m http.server 4173`), then open http://localhost:4173/.
 2. Look at every changed page at 375, 768 and 1440 wide. Check keyboard focus order and that the console is clean.
-3. Load `/privacy_policy.html`, `/app-ads.txt` and `/ads.txt` locally; after a push, load them on the live site too.
+3. Load `/privacy_policy.html`, `/terms.html`, `/uk/terms.html`, `/app-ads.txt` and `/ads.txt` locally; after a push, load them on the live site too.
 4. Open every link you touched.
