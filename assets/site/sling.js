@@ -6,10 +6,26 @@
   var G = 78.48, STEP = 0.01, POWER = 7, FREE = 8, TRAVEL = 30, SMOOTH = 0.08, REACH = 75, MAX_PULL = 22;
   var TOP = 131.5, WIDE = 112.5;
   var PADS = [
-    { mark: 'circle', name: 'Green', where: 'straight above', x: 0, y: -44.5, r: 18.5, eye: 5.4 },
-    { mark: 'triangle', name: 'Purple', where: 'up and to the left', x: -28, y: -87.5, r: 24, eye: 5.2 },
-    { mark: 'square', name: 'Red', where: 'up and to the right', x: 30, y: -91.5, r: 21.2, eye: 7 }
+    { mark: 'circle', x: 0, y: -44.5, r: 18.5, eye: 5.4 },
+    { mark: 'triangle', x: -28, y: -87.5, r: 24, eye: 5.2 },
+    { mark: 'square', x: 30, y: -91.5, r: 21.2, eye: 7 }
   ];
+  // The words it shows and the ones it says to a screen reader. The Ukrainian ones follow the game's own.
+  var WORDS = {
+    en: {
+      next: { circle: 'Green plane, circle mark. Its pad is straight above.', triangle: 'Purple plane, triangle mark. Its pad is up and to the left.', square: 'Red plane, square mark. Its pad is up and to the right.' },
+      aimed: { circle: 'Aimed at the circle pad', triangle: 'Aimed at the triangle pad', square: 'Aimed at the square pad' }, sky: 'Aimed at open sky',
+      perfect: 'Perfect', landed: 'Landed', centre: 'Perfect, dead centre. ', wrong: 'Wrong pad', near: 'Short', far: 'Too far', wide: 'Wide', again: '. Same plane again. ',
+      low: 'Pull it down, away from the pads', keys: 'Arrow keys aim, Space lets go'
+    },
+    uk: {
+      next: { circle: 'Зелений літак, значок — коло. Його майданчик прямо над ним.', triangle: 'Фіолетовий літак, значок — трикутник. Його майданчик угорі ліворуч.', square: 'Червоний літак, значок — квадрат. Його майданчик угорі праворуч.' },
+      aimed: { circle: 'Приціл на майданчику з колом', triangle: 'Приціл на майданчику з трикутником', square: 'Приціл на майданчику з квадратом' }, sky: 'Приціл повз майданчики',
+      perfect: 'Ідеально', landed: 'Посадка', centre: 'Ідеально, точно в центр. ', wrong: 'Не той колір', near: 'Недоліт', far: 'Переліт', wide: 'Повз', again: '. Той самий літак ще раз. ',
+      low: 'Відтягни літак униз', keys: 'Стрілки — приціл, пробіл — запуск'
+    }
+  };
+  WORDS = WORDS[document.documentElement.lang] || WORDS.en;
   var stage = document.querySelector('[data-sling]');
   if (!stage || !window.ResizeObserver || !window.IntersectionObserver || !window.Path2D) { return; }
   function part(name) { return stage.querySelector('.' + name); }
@@ -55,14 +71,14 @@
 
   /* ---------- turns ---------- */
   function say(text) { live.textContent = text; }
-  function nextUp() { return queue[0].name + ' plane, ' + queue[0].mark + ' mark. Its pad is ' + queue[0].where + '.'; }
+  function nextUp() { return WORDS.next[queue[0].mark]; }
   function ready() {
     mode = 'ready'; pos = { x: 0, y: 0 }; aim = { x: 0, y: 0 }; angle = 0; keys = null; heard = ''; entered = clock;
   }
   function putBack() { back = { x: pos.x, y: pos.y, a: angle, t: clock }; mode = 'back'; wake(); }
   function letGo() {
     demo = null;
-    if (!armed()) { hint.textContent = 'Pull it down, away from the pads'; putBack(); return; }
+    if (!armed()) { hint.textContent = WORDS.low; putBack(); return; }
     // The game always launches on the smoothed aim. A quick flick would then plop, so past a small lag the pull counts.
     if (Math.hypot(aim.x + pos.x, aim.y + pos.y) > 2.5) { aim = { x: -pos.x, y: -pos.y }; }
     ship = shot(pos, aim); ship.px = ship.x; ship.py = ship.y; bank = 0; mode = 'fly'; spot = null;
@@ -75,7 +91,7 @@
     if (hit) {
       parked.push({ pad: pad, x: ship.x, y: ship.y, a: angle, t: clock });
       effect('ping', 0.7, { pad: pad });
-      effect('word', 1.1, { text: perfect ? 'PERFECT' : 'LANDED', x: pad.x, y: pad.y - (pad.mark === 'triangle' ? 1.155 : 1) * pad.r - 1, color: perfect ? GOLD : LIGHT });
+      effect('word', 1.1, { text: (perfect ? WORDS.perfect : WORDS.landed).toUpperCase(), x: pad.x, y: pad.y - (pad.mark === 'triangle' ? 1.155 : 1) * pad.r - 1, color: perfect ? GOLD : LIGHT });
       effect('burst', 0.6, { x: ship.x, y: ship.y, color: perfect ? GOLD : pad.color, n: perfect ? 18 : 9 });
       shake(0.8, 0.25);
       queue.shift(); misses = 0; won = true;
@@ -85,13 +101,13 @@
       }
     } else {
       misses++;
-      why = pad ? 'Wrong pad' : ship.y > mine.y + foot(mine) ? 'Short' : ship.y < mine.y - mine.r ? 'Too far' : 'Wide';
+      why = pad ? WORDS.wrong : ship.y > mine.y + foot(mine) ? WORDS.near : ship.y < mine.y - mine.r ? WORDS.far : WORDS.wide;
       spot = { x: ship.x, y: ship.y, color: mine.color };
       effect('sink', 0.55, { who: mine, x: ship.x, y: ship.y, a: angle });
       effect('word', 1.1, { text: why.toUpperCase(), x: clamp(ship.x, -30, 30), y: Math.max(ship.y - 8, -122), color: QUIET }, 0.2);
       if (pad) { effect('mark', 0.8, { pad: mine }, 0.4); }
     }
-    say((why ? why + '. Same plane again. ' : perfect ? 'Perfect, dead centre. ' : 'Landed. ') + nextUp());
+    say((why ? why + WORDS.again : perfect ? WORDS.centre : WORDS.landed + '. ') + nextUp());
     ready(); fresh = hit; entered = clock + (hit ? 0.6 : 0.4);
   }
 
@@ -299,7 +315,7 @@
   var words = hint.textContent;
   plane.addEventListener('focus', function () {
     say(nextUp());
-    if (plane.matches(':focus-visible')) { hint.textContent = 'Arrow keys aim, Space lets go'; }
+    if (plane.matches(':focus-visible')) { hint.textContent = WORDS.keys; }
   });
   plane.addEventListener('blur', function () { hint.textContent = words; if (keys && mode === 'aim') { putBack(); } });
   plane.addEventListener('keydown', function (e) {
@@ -319,7 +335,7 @@
     var s = shot(pos, aim), pad;
     while (step(s)) { }
     pad = under(s);
-    var word = pad ? 'Aimed at the ' + pad.mark + ' pad' : 'Aimed at open sky';
+    var word = pad ? WORDS.aimed[pad.mark] : WORDS.sky;
     if (word !== heard) { say(word); heard = word; }
     wake();
   });

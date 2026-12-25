@@ -31,6 +31,14 @@ strong, b { font-weight: var(--font-weight-regular); color: var(--color-text-pri
 .nav ul { display: flex; gap: var(--space-2) var(--space-5); font-size: var(--font-size-label); }
 .nav ul a { display: inline-flex; align-items: center; min-height: var(--size-target); text-decoration: none; color: var(--color-text-secondary); transition: color var(--motion-fast) var(--ease); }
 .nav ul a:hover { color: var(--color-text-primary); }
+.nav ul a[hreflang] { justify-content: end; min-width: var(--size-target); margin-left: calc(-1 * var(--space-3)); }
+
+/* The offer of Ukrainian. The script in the head decides before the first paint, so nothing moves. */
+.offer { display: none; }
+.offer-uk .offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-5); padding-inline: var(--gutter); background: var(--color-scene-wall); border-bottom: var(--stroke-hair) solid var(--color-border-strong); }
+.offer a, .offer button { display: inline-flex; align-items: center; min-width: var(--size-target); min-height: var(--size-target); padding: 0; border: 0; background: none; font: var(--font-weight-strong) var(--font-size-label)/1 var(--font-family-display); cursor: pointer; }
+.offer a { color: var(--color-action-fill); text-underline-offset: var(--space-1); }
+.offer button { color: var(--color-text-secondary); }
 
 /* ---------- buttons, status ---------- */
 /* A key: it stands on its own edge and goes down when pressed. */
@@ -198,6 +206,8 @@ footer a { display: inline-flex; align-items: center; min-width: var(--size-targ
   .table-wide td + td::before { display: block; font-size: var(--font-size-small); color: var(--color-text-faint); }
   .table-wide td:nth-child(2)::before { content: "Why"; }
   .table-wide td:nth-child(3)::before { content: "Collected by"; }
+  :lang(uk) .table-wide td:nth-child(2)::before { content: "Навіщо"; }
+  :lang(uk) .table-wide td:nth-child(3)::before { content: "Хто збирає"; }
 }
 .subnav { border-bottom: var(--stroke-line) solid var(--color-scene-edge); background: linear-gradient(var(--color-scene-sky-top), var(--color-scene-sky-mid)); }
 
@@ -250,7 +260,8 @@ footer a { display: inline-flex; align-items: center; min-width: var(--size-targ
 @media (min-width: 1000px) { .prose { max-width: calc(var(--size-read) + 2 * var(--gutter)); } }
 @media (min-width: 1200px) { .how { padding-bottom: var(--space-8); } .game { grid-template-columns: 1.15fr 1fr; gap: var(--space-8); } }
 .nav { white-space: nowrap; }
-@media (max-width: 420px) { .nav .wide, .meta .dot { display: none; } .prose .meta span:last-child { display: block; } }
+@media (max-width: 519px) { .nav .wide { display: none; } }
+@media (max-width: 420px) { .meta .dot { display: none; } .prose .meta span:last-child { display: block; } }
 @media (max-width: 370px) { .brand span { display: none; } }
 
 /* ---------- motion ----------

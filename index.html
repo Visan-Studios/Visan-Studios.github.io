@@ -6,9 +6,23 @@
 <title>Aviato: Landings, a physics puzzle about landing planes | Visan Studios</title>
 <meta name="description" content="Aviato: Landings is a physics puzzle for Android: sling planes through a night sky and land each one on the pad that matches it. Made by one developer in Ukraine.">
 <link rel="canonical" href="https://visan-studios.github.io/">
+<link rel="alternate" hreflang="en" href="https://visan-studios.github.io/">
+<link rel="alternate" hreflang="uk" href="https://visan-studios.github.io/uk/">
+<link rel="alternate" hreflang="x-default" href="https://visan-studios.github.io/">
+<script>
+// A saved choice of Ukrainian opens /uk/, unless the visitor has just come from there. Otherwise Ukrainian is only offered.
+(function () {
+  var lang;
+  try { lang = localStorage.getItem('lang'); } catch (e) { }
+  if (lang === 'uk' && document.referrer.indexOf(location.origin + '/uk/') !== 0) { location.replace('/uk/' + location.search + location.hash); }
+  if (!lang && (navigator.languages || []).some(function (l) { return /^uk\b/i.test(l); })) { document.documentElement.classList.add('offer-uk'); }
+})();
+</script>
 <meta name="theme-color" content="#040a1c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Visan Studios">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Aviato: Landings, a physics puzzle about landing planes">
 <meta property="og:description" content="Aviato: Landings is a physics puzzle for Android: sling planes through a night sky and land each one on the pad that matches it. Made by one developer in Ukraine.">
 <meta property="og:url" content="https://visan-studios.github.io/">
@@ -25,6 +39,7 @@
 <link rel="stylesheet" href="assets/site/site.css">
 <script src="assets/site/sling.js" defer></script>
 <script src="assets/site/site.js" defer></script>
+<script src="assets/site/lang.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +49,7 @@
       "@id": "https://visan-studios.github.io/#website",
       "name": "Visan Studios",
       "url": "https://visan-studios.github.io/",
+      "inLanguage": ["en", "uk"],
       "publisher": { "@id": "https://visan-studios.github.io/#studio" }
     },
     {
@@ -70,15 +86,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<aside class="offer" lang="uk" aria-label="Мова сайту">
+  <a href="/uk/" hreflang="uk">Сайт українською</a>
+  <button type="button">Закрити</button>
+</aside>
 
 <svg class="sr" aria-hidden="true"><filter id="near" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter><filter id="wide" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="20"/></filter><filter id="near-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="wide-s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4.4"/></filter></svg>
 <header class="top">
   <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="/" aria-label="Visan Studios, home"><svg viewBox="0 0 30 27" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12.4 3.5a3 3 0 0 1 5.2 0l10 17.5a3 3 0 0 1-2.6 4.5H5a3 3 0 0 1-2.6-4.5z"/></svg><span>Visan Studios</span></a>
     <ul>
-      <li><a href="#how">Game</a></li>
+      <li class="wide"><a href="#how">Game</a></li>
       <li class="wide"><a href="#studio">Studio</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="/uk/" hreflang="uk" lang="uk" aria-label="Українською">УКР</a></li>
     </ul>
   </nav>
 
@@ -121,7 +142,7 @@
       <ol class="steps">
         <li><svg viewBox="0 30 360 190" aria-hidden="true"><g class="c-circle ghost" transform="translate(130 130) scale(0.95)"><g transform="rotate(50)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><path class="tether" d="M70 180 130 130"/><g class="chev c-circle"><path transform="translate(167.4 103.4) rotate(-32) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(189.1 90.9) rotate(-28) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(211.8 80) rotate(-24) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(234.7 70.9) rotate(-20) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(258.6 63.3) rotate(-16) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(282.9 57.4) rotate(-12) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(307.4 52.9) rotate(-9) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(332.5 49.7) rotate(-6) scale(1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(70 180) scale(1)"><g transform="rotate(50)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><circle class="thumb" cx="48" cy="198" r="14"/></svg><div><h3>Pull back</h3><p>Drag the plane back to aim. The aim line shows where it will go.</p></div></li>
         <li><svg viewBox="0 0 360 230" aria-hidden="true"><g class="c-triangle off" transform="translate(62 84) scale(0.6)"><g class="wide-glow" filter="url(#wide)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="near" filter="url(#near)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="rim"><path d="M0-92.4 80 46.2H-80z"/></g><circle class="inner" r="18"/><g transform="translate(0 46.2)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M0-5.5 5.5 4h-11z"/></g></g></g><g class="c-circle" transform="translate(180 72) scale(0.66)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="c-square off" transform="translate(300 72) scale(0.78)"><g class="wide-glow" filter="url(#wide)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="near" filter="url(#near)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="rim"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><circle class="inner" r="22"/><g transform="translate(0 62)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M-4-4h8v8h-8z"/></g></g></g><g class="chev c-circle"><path transform="translate(180 157.9) rotate(-90) scale(0.8)" d="M-4-6 3 0-4 6"/><path transform="translate(180 144.1) rotate(-90) scale(0.8)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(180 200) scale(0.85)"><g transform="rotate(0)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg><div><h3>Match the pad</h3><p>Each plane has a colour and a mark. It only counts on the pad that has the same ones.</p></div></li>
-        <li><svg viewBox="0 0 360 220" aria-hidden="true"><g class="c-circle" transform="translate(236 108) scale(1.12)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="chev c-circle"><path transform="translate(23.6 201) rotate(-53) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(38.9 182.5) rotate(-47) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(56.2 165.9) rotate(-40) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(75.3 151.9) rotate(-33) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(96.6 140.1) rotate(-25) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(118.4 131.1) rotate(-20) scale(1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(236 108) scale(1.15)"><g transform="rotate(64)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg><div><h3>Land it</h3><p>The closer to the middle, the better. Dead centre is a Perfect. A level with no misses is an Ace.</p></div></li>
+        <li><svg viewBox="0 0 360 220" aria-hidden="true"><g class="c-circle" transform="translate(236 108) scale(1.12)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="chev c-circle"><path transform="translate(23.6 201) rotate(-53) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(38.9 182.5) rotate(-47) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(56.2 165.9) rotate(-40) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(75.3 151.9) rotate(-33) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(96.6 140.1) rotate(-25) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(118.4 131.1) rotate(-20) scale(1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(236 108) scale(1.15)"><g transform="rotate(64)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg><div><h3>Land it</h3><p>The closer to the middle, the better. Dead centre is a Perfect. Land every plane with enough Perfects and the level is an Ace.</p></div></li>
       </ol>
     </div>
   </section>
@@ -133,7 +154,7 @@
         <dl class="facts">
           <div><dt>Levels</dt><dd>50 so far, and one new level every day in the Daily Shift.</dd></div>
           <div><dt>In the way</dt><dd>Wind, obstacles, rings to fly through, pads that close or fill up.</dd></div>
-          <div><dt>Hangar</dt><dd>Upgrades, trails and liveries, bought with what you earn by playing.</dd></div>
+          <div><dt>Hangar</dt><dd>Upgrades, trails and liveries, bought with what you earn by playing or by watching optional ads.</dd></div>
           <div><dt>Languages</dt><dd>English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.</dd></div>
           <div><dt>Price</dt><dd>Free, with ads. No account, and we keep no copy of your progress.</dd></div>
           <div><dt>Plays on</dt><dd>Android phones and tablets, held upright. iOS is planned.</dd></div>

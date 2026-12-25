@@ -43,3 +43,4 @@ After any change, confirm they all still load (see Checking a change).
 2. Look at every changed page at 375, 768 and 1440 wide. Check keyboard focus order and that the console is clean.
 3. Load `/privacy_policy.html`, `/terms.html`, `/uk/terms.html`, `/app-ads.txt` and `/ads.txt` locally; after a push, load them on the live site too.
 4. Open every link you touched.
+5. Every text change is made in both languages: the page and its twin under `/uk/`.

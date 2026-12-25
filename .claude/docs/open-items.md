@@ -11,7 +11,7 @@ Things waiting on the owner or on the game. Remove a line when it is done.
 - Domain and mailbox decision (see `launch-legal-checklist.md` in the session notes).
 
 ## Waiting on the game
-- In-game terms screen (decided 2026-12-25, build before launch): one screen that links to the terms before first play and shows again when they change. The published terms use interim wording until it ships; switch to the final wording then.
+- In-game terms screen (decided 2026-12-25, build before launch): one screen that links to the terms before first play and shows again when they change. The published terms use interim wording until it ships; switch to the final wording then. The game can only ask again from a build that carries a higher terms version, so a changed version is announced on the terms page 30 days ahead and the game asks at the first start of a build released on or after the apply date; do not promise an earlier in-game notice. Planned button label: "Agree" (uk «Погоджуюся»), to be confirmed by the game session.
 - Prize wheel: the owner commits that currency bought with real money will never pay for wheel spins; the terms say so. Declare the wheel in Play's content rating questionnaire.
 - Android backup stays on; the privacy policy now says saves may be in the phone's own backup.
 - Store link: replace "Coming soon to Google Play" with the real link once the listing is live.
