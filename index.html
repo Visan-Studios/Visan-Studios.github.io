@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviato: Landings, a night-flight landing puzzle | Visan Studios</title>
-<meta name="description" content="A calm physics puzzle for mobile: sling planes through the night sky and land each on its matching pad. Made by Visan Studios, a one-person studio in Ukraine.">
+<title>Aviato: Landings, a physics puzzle about landing planes | Visan Studios</title>
+<meta name="description" content="Aviato: Landings is a physics puzzle for Android: sling planes through a night sky and land each one on the pad that matches it. Made by one developer in Ukraine.">
 <link rel="canonical" href="https://visan-studios.github.io/">
-<meta name="theme-color" content="#050517">
+<meta name="theme-color" content="#040a1c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Visan Studios">
-<meta property="og:title" content="Aviato: Landings, a night-flight landing puzzle">
-<meta property="og:description" content="Sling planes through the night sky and land each one on the pad that matches it. Coming soon to Google Play.">
+<meta property="og:title" content="Aviato: Landings, a physics puzzle about landing planes">
+<meta property="og:description" content="Aviato: Landings is a physics puzzle for Android: sling planes through a night sky and land each one on the pad that matches it. Made by one developer in Ukraine.">
 <meta property="og:url" content="https://visan-studios.github.io/">
 <meta property="og:image" content="https://visan-studios.github.io/assets/site/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The title Aviato: Landings beside three neon landing pads: a square, a circle and a triangle.">
+<meta property="og:image:alt" content="The title Aviato: Landings as a night city: Aviato is a pink sign on the roofs of towers that spell Landings, with three neon landing pads in the sky.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/site/favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96x96.png">
@@ -23,6 +23,8 @@
 <link rel="preload" href="assets/site/fonts/tektur.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site/tokens.css">
 <link rel="stylesheet" href="assets/site/site.css">
+<script src="assets/site/sling.js" defer></script>
+<script src="assets/site/site.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +43,7 @@
       "url": "https://visan-studios.github.io/",
       "logo": "https://visan-studios.github.io/assets/img/web-app-manifest-512x512.png",
       "email": "sashavis2014+contact@gmail.com",
+      "sameAs": ["https://github.com/sashavis2013", "https://djinni.co/q/f6b0e2b776/"],
       "foundingDate": "2024",
       "address": { "@type": "PostalAddress", "addressCountry": "UA" },
       "description": "A one-person game studio in Ukraine. Its first game is Aviato: Landings."
@@ -50,7 +53,7 @@
       "@id": "https://visan-studios.github.io/#aviato-landings",
       "name": "Aviato: Landings",
       "url": "https://visan-studios.github.io/",
-      "description": "A portrait mobile physics puzzle. The player slings planes through a night sky and lands each one on the landing pad that matches its mark and colour, earning stars for clean landings.",
+      "description": "A physics puzzle for Android about landing planes. The player drags a plane back, lets go, and puts it down on the pad that has the same colour and mark. Wind and obstacles get in the way.",
       "genre": ["Puzzle", "Physics puzzle", "Arcade"],
       "gamePlatform": ["Android"],
       "operatingSystem": "Android",
@@ -68,113 +71,96 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg class="sr" aria-hidden="true"><filter id="near" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter><filter id="wide" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="20"/></filter><filter id="near-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.3"/></filter><filter id="wide-s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4.4"/></filter></svg>
 <header class="top">
   <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="/" aria-label="Visan Studios, home"><svg viewBox="0 0 30 27" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12.4 3.5a3 3 0 0 1 5.2 0l10 17.5a3 3 0 0 1-2.6 4.5H5a3 3 0 0 1-2.6-4.5z"/></svg><span>Visan Studios</span></a>
     <ul>
-      <li><a href="#game">Game</a></li>
+      <li><a href="#how">Game</a></li>
       <li class="wide"><a href="#studio">Studio</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <div class="hero wrap">
-    <div>
-      <h1><span>Aviato:</span> <span class="lit">Landings</span></h1>
-      <p class="tagline">Every plane needs a&nbsp;place&nbsp;to&nbsp;land.</p>
-      <p class="lead">Night falls and the pads light up. Pull back, pick your arc, let go. A calm little physics puzzle about putting the right plane on the right pad.</p>
-      <div class="cta">
-        <a class="btn" href="#game">See how it plays <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></a>
-        <!-- When the store listing is live, replace this status with a link to it. -->
-        <p class="status">Coming soon to Google Play</p>
-      </div>
-    </div>
+  <div class="scene">
+    <svg class="stars" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M464 189h.01M768 64h.01M395 360h.01M89 43h.01M280 126h.01M1037 107h.01M820 328h.01M62 235h.01M998 232h.01M799 253h.01M1173 98h.01M824 45h.01M993 119h.01M40 358h.01M546 266h.01M834 242h.01M776 371h.01M232 339h.01M529 49h.01M129 197h.01M1270 193h.01M220 338h.01M118 173h.01M480 353h.01M176 254h.01M1330 264h.01M425 297h.01M291 310h.01M131 276h.01M76 250h.01M1437 99h.01M303 296h.01M934 373h.01M1196 227h.01M585 285h.01M730 218h.01M276 81h.01M1231 49h.01M1089 353h.01M642 359h.01M731 329h.01M1013 257h.01M1277 101h.01M632 76h.01M728 270h.01M582 261h.01M1345 36h.01M1039 359h.01M1116 112h.01M704 124h.01M24 151h.01M702 112h.01M546 17h.01M867 130h.01M771 152h.01M853 89h.01M1346 202h.01M238 85h.01M1358 13h.01M413 392h.01M329 153h.01M238 6h.01M779 175h.01M348 291h.01M892 118h.01M284 209h.01M1155 228h.01M833 213h.01M164 301h.01M143 147h.01M194 17h.01M174 339h.01M218 391h.01M1066 269h.01M737 78h.01M1034 249h.01M304 309h.01M128 97h.01M34 71h.01M697 197h.01M1348 293h.01M247 380h.01M613 179h.01M666 187h.01M6 330h.01M1021 107h.01M124 316h.01M67 388h.01M1187 88h.01M364 172h.01M882 226h.01M247 42h.01M410 309h.01M458 254h.01M969 79h.01M780 62h.01M222 297h.01M927 331h.01M258 368h.01M900 263h.01M185 366h.01M965 288h.01M806 184h.01M932 115h.01M104 101h.01M100 228h.01M228 55h.01M432 371h.01M9 362h.01M1230 313h.01M46 335h.01M745 221h.01M1081 47h.01M1229 257h.01M1165 102h.01M1027 117h.01M663 269h.01M786 380h.01M1064 331h.01M401 3h.01"/></svg>
+    <svg class="far" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-10 300V205h54V228h34V188h26V192h42V178h54V160h10v-10h22v10h10V167h13v-10h28v10h13V181h42V114h26V186h54V119h42V236h34V158h54V143h27v-22V143h27V157h42V165h13v-10h28v10h13V193h54V133h13v-14V133h13V194h33v-22V194h33V159h34V217h34V221h66V169h34V213h66V210h21v-22V210h21V151h34V237h21v-14V237h21V237h34V216h54V112h13v-22V112h13V127h54V226h54V174h26V129h54V300z"/><path class="win" d="M9 242h3.4M35 242h3.4M63 280h3.4M84 240h3.4M110 259h3.4M110 274h3.4M123 199h3.4M123 274h3.4M165 185h3.4M165 260h3.4M165 275h3.4M178 230h3.4M206 272h3.4M206 287h3.4M219 167h3.4M219 257h3.4M232 197h3.4M232 227h3.4M248 294h3.4M274 264h3.4M287 234h3.4M302 188h3.4M328 203h3.4M344 286h3.4M383 253h3.4M409 223h3.4M409 253h3.4M424 156h3.4M424 231h3.4M424 246h3.4M437 201h3.4M437 231h3.4M450 201h3.4M500 270h3.4M539 210h3.4M567 210h3.4M580 225h3.4M593 195h3.4M593 255h3.4M634 179h3.4M663 202h3.4M676 277h3.4M689 262h3.4M704 200h3.4M717 260h3.4M743 290h3.4M758 140h3.4M758 290h3.4M771 230h3.4M784 231h3.4M797 201h3.4M810 261h3.4M823 276h3.4M931 288h3.4M970 288h3.4M984 206h3.4M997 236h3.4M1018 265h3.4M1031 250h3.4M1044 220h3.4M1110 247h3.4M1126 218h3.4M1139 188h3.4M1139 248h3.4M1160 259h3.4M1249 253h3.4M1249 268h3.4M1262 253h3.4M1303 209h3.4M1342 134h3.4M1342 239h3.4M1355 134h3.4M1355 254h3.4M1409 233h3.4M1437 286h3.4M1450 181h3.4M1450 286h3.4"/></svg>
+    <svg class="struts" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0V10M34 0V10M55 0V10M66 0V10M82 0V10M97 0V10M0 0H100"/></svg>
+    <h1><span class="sign">Aviato:</span> <span class="towers">Landings</span></h1>
+    <div class="kerb"></div>
+    <svg class="ground" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M720 0 -44880 100M720 0 -22080 100M720 0 -13720 100M720 0 -9920 100M720 0 -7640 100M720 0 -6120 100M720 0 -4980 100M720 0 -4030 100M720 0 -3840 100M720 0 -3650 100M720 0 -3460 100M720 0 -3270 100M720 0 -3080 100M720 0 -2890 100M720 0 -2700 100M720 0 -2510 100M720 0 -2320 100M720 0 -2130 100M720 0 -1940 100M720 0 -1750 100M720 0 -1560 100M720 0 -1370 100M720 0 -1180 100M720 0 -990 100M720 0 -800 100M720 0 -610 100M720 0 -420 100M720 0 -230 100M720 0 -40 100M720 0 150 100M720 0 340 100M720 0 530 100M720 0 720 100M720 0 720 100M720 0 910 100M720 0 1100 100M720 0 1290 100M720 0 1480 100M720 0 1670 100M720 0 1860 100M720 0 2050 100M720 0 2240 100M720 0 2430 100M720 0 2620 100M720 0 2810 100M720 0 3000 100M720 0 3190 100M720 0 3380 100M720 0 3570 100M720 0 3760 100M720 0 3950 100M720 0 4140 100M720 0 4330 100M720 0 4520 100M720 0 4710 100M720 0 4900 100M720 0 5090 100M720 0 5280 100M720 0 5470 100M720 0 6420 100M720 0 7560 100M720 0 9080 100M720 0 11360 100M720 0 15160 100M720 0 23520 100M720 0 46320 100M0 3H1440M0 7.5H1440M0 14H1440M0 24H1440M0 40H1440M0 64H1440"/></svg>
 
-    <div class="stage">
-      <svg viewBox="0 0 520 600" aria-hidden="true">
-        <g class="pad c-circle" transform="translate(112 130) scale(1)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g>
-        <g class="pad c-triangle" transform="translate(120 400) scale(0.95)"><g class="rim"><path d="M0-88 80 50H-80z"/></g><g class="halo" filter="url(#glow)"><path d="M0-88 80 50H-80z"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 50)"><circle class="badge-bg" r="10"/><path d="M0-5.5 5.5 4h-11z"/></g></g>
-        <path class="aim c-circle" d="M40 590C-20 470-30 250 112 130"/>
-        <path class="aim c-triangle" d="M168 590C190 520 152 450 120 400"/>
-        <circle class="ping c-circle" cx="112" cy="130" r="80"/>
-        <circle class="ping ping-2 c-triangle" cx="120" cy="400" r="60"/>
-        <g class="c-circle fly-1"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright fly-1"><circle class="badge-bg" r="8"/><circle r="4.5"/></g>
-        <g class="c-triangle fly-2"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright fly-2"><circle class="badge-bg" r="8"/><path d="M0-5.5 5.5 4h-11z"/></g>
-      </svg>
-      <div class="phone"><img src="assets/site/img/level.webp" width="600" height="1067" alt="A level of Aviato: Landings. Three neon landing pads, a circle, a square and a triangle, hang above a night city while planes wait on the runway." fetchpriority="high"></div>
+    <!-- The playable sling. Without JavaScript it is a still picture. -->
+    <div class="sling" data-sling>
+      <div class="field">
+        <svg viewBox="-56.25 -131.5 112.5 164" aria-hidden="true"><g class="c-circle" transform="translate(0 -44.5)"><g class="wide-glow" filter="url(#wide-s)"><circle r="18.5"/></g><g class="near" filter="url(#near-s)"><circle r="18.5"/></g><g class="rim"><circle r="18.5"/></g><circle class="inner" r="5.4"/><g transform="translate(0 18.50) scale(.23)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="c-triangle" transform="translate(-28 -87.5)"><g class="wide-glow" filter="url(#wide-s)"><path d="M0 -27.7 24 13.85H-24z"/></g><g class="near" filter="url(#near-s)"><path d="M0 -27.7 24 13.85H-24z"/></g><g class="rim"><path d="M0 -27.7 24 13.85H-24z"/></g><circle class="inner" r="5.2"/><g transform="translate(0 13.85) scale(.23)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M0-5.5 5.5 4h-11z"/></g></g></g><g class="c-square" transform="translate(30 -91.5)"><g class="wide-glow" filter="url(#wide-s)"><rect x="-21.2" y="-21.2" width="42.4" height="42.4" rx="5.5"/></g><g class="near" filter="url(#near-s)"><rect x="-21.2" y="-21.2" width="42.4" height="42.4" rx="5.5"/></g><g class="rim"><rect x="-21.2" y="-21.2" width="42.4" height="42.4" rx="5.5"/></g><circle class="inner" r="7"/><g transform="translate(0 21.20) scale(.23)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M-4-4h8v8h-8z"/></g></g></g><g class="waiting"><g class="chev c-circle"><path transform="translate(0 -13) rotate(-90) scale(0.24)" d="M-4-6 3 0-4 6"/><path transform="translate(0 -16.6) rotate(-90) scale(0.24)" d="M-4-6 3 0-4 6"/><path transform="translate(0 -20.2) rotate(-90) scale(0.24)" d="M-4-6 3 0-4 6"/><path transform="translate(0 -23.8) rotate(-90) scale(0.24)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(0 0) scale(0.3)"><g transform="rotate(0)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></g></svg>
+        <p class="hint" aria-hidden="true">Drag the plane back and let go</p>
+      </div>
+      <canvas class="sky" aria-hidden="true"></canvas>
+      <div class="plane" tabindex="0" role="application" aria-roledescription="sling" aria-label="Sling a plane" aria-describedby="sling-help"></div>
+      <p class="sr" id="sling-help">Land each plane on the pad with the same mark. Left and right arrows turn the aim, up and down change the pull, Space or Enter lets go.</p>
+      <p class="sr say" aria-live="polite"></p>
     </div>
   </div>
-  <svg class="runway" viewBox="0 -40 1000 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="haze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop class="haze-far"/><stop class="haze-near" offset="1"/></linearGradient><path class="city" d="M-20 0V-16h25V-20h25V-10h21V-8h6v-6h.6V-8h6.4V-13h6v-3h13v3h6V-13h13V-13h17V-5h10v-9h.6V-5h10.4V-20h33V-16h6v-3h13v3h6V-16h8v-3h17v3h8V-5h5v-3h11v3h5V-13h6v-9h.6V-13h6.4V-20h13V-13h13V-5h13V-13h21V-5h33V-20h4v-3h9v3h4V-10h17V-16h17V-10h25V-5h33V-16h21V-20h33V-10h33V-10h13V-8h13V-16h17V-8h13V-20h8v-3h17v3h8V-10h12v-9h.6V-10h12.4V-5h6v-6h.6V-5h6.4V-20h6v-9h.6V-20h6.4V-5h25V-16h25V-5h4v-3h9v3h4V-8h17V-16h25V-5h6v-9h.6V-5h6.4V-8h8v-6h.6V-8h8.4V-16h6v-9h.6V-16h6.4V-5h21V-8h6v-9h.6V-8h6.4V-16h4v-3h9v3h4V-16h33V-10h17V-20h12v-6h.6V-20h12.4V-16h13V-16h25V-13h17V0z"/><path class="windows" d="M-13-4h1.4M-9-8h1.4M-5-4h1.4M8-16h1.4M12-4h1.4M16-12h1.4M16-16h1.4M20-4h1.4M20-8h1.4M20-12h1.4M24-16h1.4M33-8h1.4M37-8h1.4M41-4h1.4M41-8h1.4M45-4h1.4M45-8h1.4M71-4h1.4M71-8h1.4M79-8h1.4M83-4h1.4M83-8h1.4M92-4h1.4M96-8h1.4M105-4h1.4M109-4h1.4M109-8h1.4M143-4h1.4M143-8h1.4M143-16h1.4M147-16h1.4M151-4h1.4M151-12h1.4M155-8h1.4M159-4h1.4M163-4h1.4M163-16h1.4M176-4h1.4M176-8h1.4M180-4h1.4M192-4h1.4M201-4h1.4M205-4h1.4M205-12h1.4M209-4h1.4M209-8h1.4M213-8h1.4M213-12h1.4M259-4h1.4M268-4h1.4M268-16h1.4M272-8h1.4M315-8h1.4M319-8h1.4M365-8h1.4M378-4h1.4M386-4h1.4M386-8h1.4M395-4h1.4M395-8h1.4M399-8h1.4M399-12h1.4M403-12h1.4M428-8h1.4M474-8h1.4M478-4h1.4M482-8h1.4M482-12h1.4M491-8h1.4M491-12h1.4M495-4h1.4M499-4h1.4M499-8h1.4M503-16h1.4M507-12h1.4M511-16h1.4M515-8h1.4M524-8h1.4M536-4h1.4M557-4h1.4M561-8h1.4M570-4h1.4M583-8h1.4M583-12h1.4M613-12h1.4M621-4h1.4M621-12h1.4M625-8h1.4M625-12h1.4M629-8h1.4M633-8h1.4M633-12h1.4M633-16h1.4M646-4h1.4M658-4h1.4M662-8h1.4M684-4h1.4M726-4h1.4M726-8h1.4M730-8h1.4M734-12h1.4M738-12h1.4M764-4h1.4M768-4h1.4M781-4h1.4M785-4h1.4M785-8h1.4M789-12h1.4M797-8h1.4M797-12h1.4M819-4h1.4M823-4h1.4M827-4h1.4M836-4h1.4M836-8h1.4M840-12h1.4M883-8h1.4M900-8h1.4M916-12h1.4M920-12h1.4M950-12h1.4M954-8h1.4M954-16h1.4M958-4h1.4M958-12h1.4M958-16h1.4M975-8h1.4M979-4h1.4M979-12h1.4M988-4h1.4M996-4h1.4M1000-4h1.4M1000-12h1.4M1004-4h1.4M1004-8h1.4M1004-12h1.4M1017-8h1.4"/><path class="lanes" d="M500 0 500 100M500 0 560 100M500 0 440 100M500 0 620 100M500 0 380 100M500 0 680 100M500 0 320 100M500 0 740 100M500 0 260 100M500 0 800 100M500 0 200 100M500 0 860 100M500 0 140 100M500 0 920 100M500 0 80 100M500 0 980 100M500 0 20 100M500 0 1040 100M500 0 -40 100M500 0 1100 100M500 0 -100 100M500 0 1160 100M500 0 -160 100M500 0 1220 100M500 0 -220 100M500 0 1280 100M500 0 -280 100M500 0 1340 100M500 0 -340 100M500 0 1400 100M500 0 -400 100M500 0 1460 100M500 0 -460 100M500 0 1520 100M500 0 -520 100M500 0 1580 100M500 0 -580 100M500 0 1640 100M500 0 -640 100M500 0 1700 100M500 0 -700 100M500 0 1760 100M500 0 -760 100M500 0 1820 100M500 0 -820 100M500 0 1880 100M500 0 -880 100M500 0 1940 100M500 0 -940 100M500 0 2000 100M500 0 -1000 100M500 0 2060 100M500 0 -1060 100M500 0 2120 100M500 0 -1120 100M500 0 2180 100M500 0 -1180 100M500 0 2240 100M500 0 -1240 100M500 0 2300 100M500 0 -1300 100M500 0 2360 100M500 0 -1360 100M500 0 2420 100M500 0 -1420 100M500 0 2480 100M500 0 -1480 100M500 0 2540 100M500 0 -1540 100M500 0 2780 100M500 0 -1780 100M500 0 3020 100M500 0 -2020 100M500 0 3260 100M500 0 -2260 100M500 0 3500 100M500 0 -2500 100M500 0 3740 100M500 0 -2740 100M500 0 3980 100M500 0 -2980 100M500 0 4220 100M500 0 -3220 100M500 0 4460 100M500 0 -3460 100M500 0 4700 100M500 0 -3700 100M500 0 4940 100M500 0 -3940 100M500 0 5180 100M500 0 -4180 100M500 0 5420 100M500 0 -4420 100M500 0 5660 100M500 0 -4660 100M500 0 5900 100M500 0 -4900 100M500 0 6140 100M500 0 -5140 100M500 0 6380 100M500 0 -5380 100M500 0 6620 100M500 0 -5620 100M500 0 6860 100M500 0 -5860 100M500 0 7100 100M500 0 -6100 100M500 0 7340 100M500 0 -6340 100M500 0 7580 100M500 0 -6580 100M500 0 7820 100M500 0 -6820 100"/><path class="lines" d="M-1600 100.00H2600M-1600 72.00H2600M-1600 51.84H2600M-1600 37.32H2600M-1600 26.87H2600M-1600 19.35H2600M-1600 13.93H2600M-1600 10.03H2600M-1600 7.22H2600M-1600 5.20H2600M-1600 3.74H2600M-1600 2.70H2600"/></svg>
+
+  <div class="wrap pitch">
+    <p class="tagline">A physics puzzle about landing planes.</p>
+    <p class="lead">Drag a plane back, let go, and put it down on the pad that matches it. Wind and obstacles get a say too.</p>
+    <div class="cta">
+      <a class="btn" href="#how" data-try>Try a landing</a>
+      <p class="status">Coming soon to Google Play. Android first, iOS later.</p>
+    </div>
+  </div>
 </header>
 
 <main id="main">
-  <section id="game">
-    <div class="wrap">
-      <p class="num c-circle" aria-hidden="true">01 ●</p>
-      <div class="sec-head">
-        <h2>Pull, match, land</h2>
-        <p>You play with one thumb, one plane at a time.</p>
-      </div>
-      <ol class="strip">
-        <li class="scene">
-          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="ghost"><g class="c-circle" transform="translate(118 142) rotate(-39)"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g></g><path class="pull-line" d="M66 184 118 142"/><g class="chevrons c-circle"><path style="--i:1" transform="translate(164.4 110.3) rotate(-30)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(193.1 95.8) rotate(-24)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(223.2 84.1) rotate(-18)" d="M-4-6 3 0-4 6"/><path style="--i:4" transform="translate(253.6 75.5) rotate(-13)" d="M-4-6 3 0-4 6"/><path style="--i:5" transform="translate(285.4 69.3) rotate(-9)" d="M-4-6 3 0-4 6"/><path style="--i:6" transform="translate(316.9 65.7) rotate(-5)" d="M-4-6 3 0-4 6"/><path style="--i:7" transform="translate(349.2 64.1) rotate(-1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle s-pull"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-pull"><circle class="badge-bg" r="8"/><circle r="4.5"/></g><circle class="thumb" cx="40" cy="205" r="13"/></svg>
-          <h3>Pull back</h3>
-          <p>Drag to aim. The line shows where the plane will fly, but wind can push it off course.</p>
-        </li>
-        <li class="scene">
-          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="pad c-triangle off" transform="translate(92 178) scale(0.62)"><g class="rim"><path d="M0-88 80 50H-80z"/></g><g class="halo" filter="url(#glow)"><path d="M0-88 80 50H-80z"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 50)"><circle class="badge-bg" r="10"/><path d="M0-5.5 5.5 4h-11z"/></g></g><g class="solo"><g class="pad c-circle" transform="translate(182 175.4) scale(0.42)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g></g><g class="pad c-square off" transform="translate(272 164.4) scale(0.72)"><g class="rim"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="halo" filter="url(#glow)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 62)"><circle class="badge-bg" r="10"/><path d="M-4-4h8v8h-8z"/></g></g><g class="chevrons c-circle"><path style="--i:1" transform="translate(20.7 63.9) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(53.1 63.3) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(84.6 62.5) rotate(-2)" d="M-4-6 3 0-4 6"/><path style="--i:4" transform="translate(117.0 61.7) rotate(-1)" d="M-4-6 3 0-4 6"/><path style="--i:5" transform="translate(244.8 64.1) rotate(5)" d="M-4-6 3 0-4 6"/><path style="--i:6" transform="translate(276.3 67.3) rotate(7)" d="M-4-6 3 0-4 6"/><path style="--i:7" transform="translate(308.7 72.2) rotate(10)" d="M-4-6 3 0-4 6"/><path style="--i:8" transform="translate(339.3 78.6) rotate(13)" d="M-4-6 3 0-4 6"/></g><g class="c-circle s-cross"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-cross"><circle class="badge-bg" r="8"/><circle r="4.5"/></g></svg>
-          <h3>Match the pad</h3>
-          <p>Every plane carries a mark and a colour. Find the pad with the same ones.</p>
-        </li>
-        <li class="scene">
-          <svg viewBox="0 24 360 190" aria-hidden="true"><g class="pad c-circle" transform="translate(190 122) scale(1)"><g class="rim"><circle r="80"/></g><g class="halo" filter="url(#glow)"><circle r="80"/></g><circle class="inner" r="28"/><g class="badge" transform="translate(0 80)"><circle class="badge-bg" r="10"/><circle r="4.5"/></g></g><g class="chevrons c-circle"><path style="--i:1" transform="translate(10.7 87.0) rotate(16)" d="M-4-6 3 0-4 6"/><path style="--i:2" transform="translate(41.2 95.8) rotate(16)" d="M-4-6 3 0-4 6"/><path style="--i:3" transform="translate(72.2 104.0) rotate(14)" d="M-4-6 3 0-4 6"/></g><circle class="ping c-circle" cx="190" cy="122" r="80"/><g class="c-circle s-land"><g transform="rotate(90)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g></g><g class="badge upright s-land"><circle class="badge-bg" r="8"/><circle r="4.5"/></g><text class="perfect" x="190" y="175">PERFECT</text></svg>
-          <h3>Land it clean</h3>
-          <p>Dead centre is a Perfect. Clear a level without a miss and you take the Ace.</p>
-        </li>
+  <section class="how" id="how">
+    <div class="wrap flight">
+      <h2>How it plays</h2>
+      <svg class="path" viewBox="0 0 1320 600" aria-hidden="true"><g class="c-triangle off" transform="translate(660 300) scale(0.72)"><g class="wide-glow" filter="url(#wide)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="near" filter="url(#near)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="rim"><path d="M0-92.4 80 46.2H-80z"/></g><circle class="inner" r="18"/><g transform="translate(0 46.2)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M0-5.5 5.5 4h-11z"/></g></g></g><g class="c-square off" transform="translate(840 298) scale(0.8)"><g class="wide-glow" filter="url(#wide)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="near" filter="url(#near)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="rim"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><circle class="inner" r="22"/><g transform="translate(0 62)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M-4-4h8v8h-8z"/></g></g></g><g class="c-circle" transform="translate(1150 158) scale(1.35)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="c-circle ghost" transform="translate(262 330) scale(1.5)"><g transform="rotate(54)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><path class="tether" d="M150 412 262 330"/><g class="chev c-circle"><path transform="translate(324.9 292.6) rotate(-28) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(355.7 277.3) rotate(-25) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(387.7 263.2) rotate(-23) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(419.2 250.8) rotate(-20) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(450.2 239.8) rotate(-19) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(483.7 229.2) rotate(-17) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(516.4 219.9) rotate(-15) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(548.2 211.8) rotate(-14) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(582.5 204) rotate(-12) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(615.7 197.3) rotate(-11) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(649.5 191.2) rotate(-10) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(682.2 186) rotate(-9) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(715.4 181.3) rotate(-8) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(749.1 177.1) rotate(-7) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(783.2 173.4) rotate(-6) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(817.8 170.2) rotate(-5) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(850.9 167.5) rotate(-4) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(884.4 165.2) rotate(-4) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(918.2 163.2) rotate(-3) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(952.4 161.6) rotate(-2) scale(1.35)" d="M-4-6 3 0-4 6"/><path transform="translate(986.8 160.3) rotate(-2) scale(1.35)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(150 412) scale(1.7)"><g transform="rotate(54)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><circle class="thumb" cx="112" cy="440" r="22"/><g class="c-circle" transform="translate(1150 158) scale(1.6)"><g transform="rotate(64)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg>
+      <ol class="steps">
+        <li><svg viewBox="0 30 360 190" aria-hidden="true"><g class="c-circle ghost" transform="translate(130 130) scale(0.95)"><g transform="rotate(50)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><path class="tether" d="M70 180 130 130"/><g class="chev c-circle"><path transform="translate(167.4 103.4) rotate(-32) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(189.1 90.9) rotate(-28) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(211.8 80) rotate(-24) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(234.7 70.9) rotate(-20) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(258.6 63.3) rotate(-16) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(282.9 57.4) rotate(-12) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(307.4 52.9) rotate(-9) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(332.5 49.7) rotate(-6) scale(1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(70 180) scale(1)"><g transform="rotate(50)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g><circle class="thumb" cx="48" cy="198" r="14"/></svg><div><h3>Pull back</h3><p>Drag the plane back to aim. The aim line shows where it will go.</p></div></li>
+        <li><svg viewBox="0 0 360 230" aria-hidden="true"><g class="c-triangle off" transform="translate(62 84) scale(0.6)"><g class="wide-glow" filter="url(#wide)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="near" filter="url(#near)"><path d="M0-92.4 80 46.2H-80z"/></g><g class="rim"><path d="M0-92.4 80 46.2H-80z"/></g><circle class="inner" r="18"/><g transform="translate(0 46.2)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M0-5.5 5.5 4h-11z"/></g></g></g><g class="c-circle" transform="translate(180 72) scale(0.66)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="c-square off" transform="translate(300 72) scale(0.78)"><g class="wide-glow" filter="url(#wide)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="near" filter="url(#near)"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><g class="rim"><rect x="-62" y="-62" width="124" height="124" rx="16"/></g><circle class="inner" r="22"/><g transform="translate(0 62)"><circle class="badge-bg" r="11"/><g class="mark"><path d="M-4-4h8v8h-8z"/></g></g></g><g class="chev c-circle"><path transform="translate(180 157.9) rotate(-90) scale(0.8)" d="M-4-6 3 0-4 6"/><path transform="translate(180 144.1) rotate(-90) scale(0.8)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(180 200) scale(0.85)"><g transform="rotate(0)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg><div><h3>Match the pad</h3><p>Each plane has a colour and a mark. It only counts on the pad that has the same ones.</p></div></li>
+        <li><svg viewBox="0 0 360 220" aria-hidden="true"><g class="c-circle" transform="translate(236 108) scale(1.12)"><g class="wide-glow" filter="url(#wide)"><circle r="80"/></g><g class="near" filter="url(#near)"><circle r="80"/></g><g class="rim"><circle r="80"/></g><circle class="inner" r="28"/><g transform="translate(0 80)"><circle class="badge-bg" r="11"/><g class="mark"><circle r="4.5"/></g></g></g><g class="chev c-circle"><path transform="translate(23.6 201) rotate(-53) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(38.9 182.5) rotate(-47) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(56.2 165.9) rotate(-40) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(75.3 151.9) rotate(-33) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(96.6 140.1) rotate(-25) scale(1)" d="M-4-6 3 0-4 6"/><path transform="translate(118.4 131.1) rotate(-20) scale(1)" d="M-4-6 3 0-4 6"/></g><g class="c-circle" transform="translate(236 108) scale(1.15)"><g transform="rotate(64)"><path class="wing" d="M5-9 31 13v7L5 13zM-5-9-31 13v7L-5 13zM4 17l11 10v5L3 28zM-4 17-15 27v5L-3 28z"/><path class="body" d="M0-34C5-27 7-17 7-6v24L3 30h-6l-4-12V-6c0-11 2-21 7-28z"/><path class="canopy" d="M0-26c3 3 3 7 3 10h-6c0-3 0-7 3-10z"/></g><circle class="badge-bg" r="8"/><g class="mark"><circle r="4.5"/></g></g></svg><div><h3>Land it</h3><p>The closer to the middle, the better. Dead centre is a Perfect. A level with no misses is an Ace.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="inside">
-    <div class="wrap">
-      <p class="num c-triangle" aria-hidden="true">02 ▲</p>
-      <div class="two">
-        <div>
-          <div class="sec-head">
-            <h2>What's in the game</h2>
-            <p>Free to play, with ads. No account: your progress stays on your phone.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Sky</dt><dd>Wind, obstacles, rings to fly through and pads that close or fill up.</dd></div>
-            <div><dt>Hangar</dt><dd>Gliders, heavies, twins and more, plus trails and liveries to earn.</dd></div>
-            <div><dt>Daily Shift</dt><dd>One new level a day, plus missions.</dd></div>
-            <div><dt>Languages</dt><dd>English, Ukrainian, Spanish, German, French, Italian, Polish and Russian.</dd></div>
-            <div><dt>Plays on</dt><dd>Android phones and tablets, held upright. iOS is planned.</dd></div>
-          </dl>
-        </div>
-        <div class="shots" tabindex="0" role="group" aria-label="Screenshots of the game">
-          <figure><div class="phone"><img src="assets/site/img/perfect.webp" width="600" height="1067" loading="lazy" alt="A plane lands dead centre on a green pad and the word Perfect appears over it."></div><figcaption>A Perfect, under the moon</figcaption></figure>
-          <figure><div class="phone"><img src="assets/site/img/hangar.webp" width="600" height="1067" loading="lazy" alt="The Hangar screen, listing upgrades, trails and liveries."></div><figcaption>The Hangar</figcaption></figure>
-        </div>
+  <section>
+    <div class="wrap game">
+      <div>
+        <h2>What's in the game</h2>
+        <dl class="facts">
+          <div><dt>Levels</dt><dd>50 so far, and one new level every day in the Daily Shift.</dd></div>
+          <div><dt>In the way</dt><dd>Wind, obstacles, rings to fly through, pads that close or fill up.</dd></div>
+          <div><dt>Hangar</dt><dd>Upgrades, trails and liveries, bought with what you earn by playing.</dd></div>
+          <div><dt>Languages</dt><dd>English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.</dd></div>
+          <div><dt>Price</dt><dd>Free, with ads. No account. Your progress stays on your phone.</dd></div>
+          <div><dt>Plays on</dt><dd>Android phones and tablets, held upright. iOS is planned.</dd></div>
+        </dl>
+      </div>
+      <div class="shots">
+        <figure><img src="assets/site/img/level.webp" width="600" height="1067" loading="lazy" alt="A level of Aviato: Landings. Three neon landing pads, a circle, a square and a triangle, hang above a night city while planes wait on the runway."></figure>
+        <figure><img src="assets/site/img/perfect.webp" width="600" height="1067" loading="lazy" alt="A plane lands dead centre on a green pad and the word Perfect appears over it."><figcaption>A Perfect, under the moon</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section class="studio" id="studio">
+  <section class="maker" id="studio">
     <div class="wrap">
-      <p class="num c-square" aria-hidden="true">03 ■</p>
-      <div class="two">
-        <div>
-          <h2>One developer, in Ukraine</h2>
-          <p>Visan Studios is a one-person studio making small games that are easy to pick up and worth getting good at. Aviato: Landings is the first.</p>
-        </div>
-        <div id="contact">
-          <h3>Contact</h3>
-          <p>Questions, bugs, press, a hello:</p>
-          <a class="mail" href="mailto:sashavis2014+contact@gmail.com">sashavis2014+contact@gmail.com</a>
-        </div>
+      <div>
+        <h2>Who made it</h2>
+        <p>I'm Alex, and Visan Studios is just me, in Ukraine. I write software for a living: Unity, C#, backend, the web.</p>
+        <p>Aviato started in November 2024 as a test project. I kept coming back to it in my free time, and rewrote it from scratch three times along the way. I wanted a small game built on one idea, matching each plane to its pad, and I wanted it to feel finished.</p>
+        <div class="links"><a href="https://github.com/sashavis2013" rel="me noopener">GitHub</a><a href="https://djinni.co/q/f6b0e2b776/" rel="me noopener">Djinni</a></div>
+      </div>
+      <div class="contact" id="contact">
+        <h2>Contact</h2>
+        <p>Bugs, questions, press:</p>
+        <a class="mail" href="mailto:sashavis2014+contact@gmail.com">sashavis2014+contact@gmail.com</a>
       </div>
     </div>
+    <svg class="night" viewBox="0 0 1440 288" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="roofs" d="M-10 288V199h54V153h10v-10h22v10h10V201h13v-10h28v10h13V206h34V231h17v-14V231h17V192h27v-22V192h27V190h66V142h17v-14V142h17V226h42V132h17v-14V132h17V182h27v-22V182h27V231h34V164h26V146h66V228h10v-10h22v10h10V149h16v-10h34v10h16V216h42V144h34V191h66V232h10v-10h22v10h10V139h66V148h42V178h54V186h27v-14V186h27V170h21v-22V170h21V198h16v-10h34v10h16V153h13v-14V153h13V204h26V192h27v-22V192h27V199h13v-14V199h13V148h54V183h26V164h54V288z"/><rect class="home-glow" x="577" y="190" width="16" height="22" filter="url(#near)"/><rect class="home" x="577" y="190" width="16" height="22"/></svg>
   </section>
 </main>
 
@@ -184,6 +170,5 @@
     <a href="privacy_policy.html">Privacy policy</a>
   </div>
 </footer>
-<script src="assets/site/site.js" defer></script>
 </body>
 </html>

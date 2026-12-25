@@ -1,15 +1,11 @@
-// Plays a scene when it scrolls into view and rewinds it once it has left, so nothing loops by itself.
-// Without JS, or before a scene has played, everything is simply shown at rest.
+// Marks a heading or drawing the first time it scrolls into view, so it can play once.
+// Without JS everything is simply shown at rest.
 (function () {
   if (!('IntersectionObserver' in window)) { return; }
-  var scenes = new IntersectionObserver(function (entries) {
+  var once = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) {
-        entry.target.classList.remove('play');
-      } else if (entry.intersectionRatio >= 0.4) {
-        entry.target.classList.add('play');
-      }
+      if (entry.isIntersecting) { entry.target.classList.add('play'); once.unobserve(entry.target); }
     });
-  }, { threshold: [0, 0.4] });
-  document.querySelectorAll('.stage, .scene, .num').forEach(function (el) { scenes.observe(el); });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('main h2, .path, .steps svg').forEach(function (el) { once.observe(el); });
 })();

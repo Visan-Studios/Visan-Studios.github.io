@@ -4,10 +4,11 @@
 
 ## Aviato: Landings
 
-- What it is: a portrait mobile physics puzzle. The player pulls back to sling a plane, picks an arc and lands it on the landing pad that matches the plane's mark and colour. Clean landings earn stars; a landing dead centre is a "Perfect", and a level cleared without a miss earns an "Ace".
-- Feel: calm and precise, played with one thumb in short sessions, set in a neon night sky.
-- What is in it: wind, obstacles, rings to fly through, pads that close or fill up; a Hangar with several plane classes, trails and liveries; a Daily Shift level and missions.
-- Platforms: Android first. iOS is planned.
+- What it is: a physics puzzle about landing planes. The player drags a plane back, lets go, and puts it down on the pad that has the same colour and mark. An aim line shows the arc before release. Dead centre is a "Perfect"; a level with no misses is an "Ace".
+- Levels: 50 so far, and one new level every day in the Daily Shift.
+- In the way: wind, obstacles, rings to fly through, pads that close or fill up.
+- Hangar: upgrades, trails and liveries, bought with what the player earns by playing.
+- Platforms: Android phones and tablets, held upright. iOS is planned.
 - Status: coming soon to Google Play.
 - Price: free to play, with ads. No account is needed; progress is saved on the device.
 - Languages: English, Ukrainian, Spanish, German, French, Italian, Polish, Russian.
